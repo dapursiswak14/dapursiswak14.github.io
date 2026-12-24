@@ -248,20 +248,17 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:
 .foot{display:flex;justify-content:center;gap:22px;margin-top:26px}.foot a,.foot button{color:#fff;background:rgba(20,14,70,.55);border:0;border-radius:999px;padding:9px 20px;font:600 15px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.foot a:hover,.foot button:hover{background:rgba(20,14,70,.8)}
 .bad-note{color:#a31712;font-weight:600;margin:12px 0 0}.bad-note:empty{display:none}.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .busy,.busy button{cursor:progress!important}.isbusy{opacity:.75}
-.cook{display:block;width:210px;max-width:70%;margin:-6px auto 4px;overflow:visible}.cook .steam{opacity:.55}.cook .hop{opacity:0}
+.cooking{position:fixed;inset:0;z-index:20;background:#ffc60b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.cooking p{font-size:22px;font-weight:700;color:#14249a;margin:0}.cook{display:block;width:250px;max-width:70vw;overflow:visible}
 @media(prefers-reduced-motion:no-preference){
-.cook g{transform-box:fill-box}
-.cook .steam path{animation:steam 2.2s ease-in-out infinite;transform-box:fill-box}.cook .steam path:nth-child(2){animation-delay:-.75s}.cook .steam path:nth-child(3){animation-delay:-1.5s}
-.cook .lid{transform-origin:12% 100%;animation:lid 2.4s ease-in-out infinite}
-.cook .pot{transform-origin:50% 100%;animation:potshake 2.4s ease-in-out infinite}
-.cook .burner>g{animation:glow 1.2s ease-in-out infinite alternate}
-.cook .hop{animation:hop 2.4s cubic-bezier(.3,.1,.4,1) infinite}.cook .h1{--x:36px;--y:-22px;--r:30deg}.cook .h2{--x:46px;--y:-46px;--r:100deg;animation-delay:.09s}.cook .h3{--x:58px;--y:-20px;--r:50deg;animation-delay:.17s}
+.cook g,.cook path{transform-box:fill-box}
+.pan{animation:sway 2s ease-in-out infinite}
+.f1,.f2,.f3{transform-origin:50% 100%;animation:flick .75s ease-in-out infinite alternate}.f2{animation-duration:.95s}.f3{animation-duration:.85s;animation-delay:-.4s}
+.s1,.s2,.s3{animation:puff 1.7s ease-out infinite backwards}.s2{animation-delay:.5s}.s3{animation-delay:.95s}
 }
-@keyframes steam{0%{opacity:0;transform:translateY(16px) scaleY(.7)}45%{opacity:1}100%{opacity:0;transform:translateY(-14px) scaleY(1.1)}}
-@keyframes lid{0%,38%,100%{transform:none}8%,24%{transform:translateY(-3px) rotate(-1.5deg)}16%,30%{transform:rotate(1deg)}52%,68%{transform:translateY(-17px) rotate(-34deg)}82%{transform:rotate(1.5deg)}}
-@keyframes potshake{0%,38%,100%{transform:none}10%,26%{transform:rotate(-.8deg)}18%,34%{transform:rotate(.8deg)}46%{transform:scale(1.03,.96)}56%{transform:scale(.99,1.02)}84%{transform:scale(1.02,.98)}}
-@keyframes hop{0%,42%{transform:none;opacity:0}46%{opacity:1}60%{transform:translate(var(--x),var(--y)) rotate(var(--r))}78%{opacity:1;transform:translateY(6px) rotate(calc(var(--r)*1.8))}80%,100%{opacity:0;transform:translateY(8px)}}
-@keyframes glow{from{opacity:.55}}
+@keyframes sway{0%,50%,100%{transform:none}25%{transform:translateX(-9px) rotate(-1.5deg)}75%{transform:translateX(9px) rotate(1.5deg)}}
+@keyframes flick{from{transform:scale(1,.86)}to{transform:scale(.94,1.12)}}
+@keyframes puff{0%{opacity:0;transform:translateY(24px) scale(.6)}55%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(1.05)}}
 .acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border-top:1px solid rgba(43,47,181,.16);margin-top:14px;padding-top:12px;font-size:15px}.acct span{overflow-wrap:anywhere;min-width:0}.acct .gm{padding:8px 18px;min-height:42px;font-size:15px}
 .past{margin-top:10px;font-size:15px}.past summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}.past>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
 .field.code{font-size:24px;letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}
@@ -389,15 +386,13 @@ function render(how){
   var sc=$('days')?$('days').scrollLeft:0;$('app').innerHTML=S.view==='student'?student()+'<p class="foot"><a href="admin.html">Admin login</a></p>':staff()+'<p class="foot"><a href="./">Student page</a><button data-act="signout">Sign out</button></p>';
     if($('days'))$('days').scrollLeft=sc;if($('rows'))rows();
 }
-var COOK='<svg class="cook" viewBox="0 0 220 210" aria-hidden="true">'+
-  '<g fill="none" stroke-linecap="round" stroke-width="6" stroke="#8f8cab" class="steam"><path d="M82 52c-9-10 9-17 0-28"/><path d="M110 44c-9-10 9-17 0-28"/><path d="M138 52c-9-10 9-17 0-28"/></g>'+
-  '<g class="burner"><ellipse cx="110" cy="184" rx="84" ry="17" fill="#17132e"/><g fill="none" stroke-width="4"><ellipse cx="110" cy="183" rx="74" ry="13" stroke="#f0602a"/><ellipse cx="110" cy="183" rx="58" ry="9.5" stroke="#ff8a4c"/><ellipse cx="110" cy="183" rx="42" ry="6" stroke="#ffb38a"/></g></g>'+
-  '<g class="lid"><path d="M46 101a64 40 0 0 1 128 0z" fill="#ffc60b"/><path d="M62 92a48 28 0 0 1 28-19" fill="none" stroke="#fff0b8" stroke-width="5" stroke-linecap="round"/><rect x="99" y="51" width="22" height="13" rx="6.5" fill="#e2332d"/></g>'+
-  '<g class="hop h1"><path d="M80 112c-5-14 1-27 9-30 7 5 8 19 1 31z" fill="#ff8a2b"/><path d="M88 83c-5-5-4-10-2-13 2 3 3 4 3 7 2-3 5-5 8-5 0 5-3 9-7 11z" fill="#1ea567"/><path d="M80 98l6 2M82 90l5 1" stroke="#d9640f" stroke-width="2" stroke-linecap="round"/></g>'+
-  '<g class="hop h2"><circle cx="110" cy="98" r="11" fill="#e2332d"/><path d="M103 89l7 3 7-3-3 6h-8z" fill="#1ea567"/><circle cx="106" cy="98" r="2.5" fill="#ff8f89"/></g>'+
-  '<g class="hop h3"><path d="M130 108c0-15 6-24 15-26-1 12-4 22-11 29z" fill="#2fbf71"/><circle cx="136" cy="102" r="3" fill="#c9f5da"/><circle cx="140" cy="93" r="3" fill="#c9f5da"/></g>'+
-  '<g class="pot"><path d="M42 122H28a8 8 0 0 0 0 17h14M178 122h14a8 8 0 0 1 0 17h-14" fill="none" stroke="#14249a" stroke-width="8"/><path d="M42 108h136v44a24 24 0 0 1-24 24H66a24 24 0 0 1-24-24z" fill="#14249a"/><path d="M54 118v34a14 14 0 0 0 10 13" fill="none" stroke="#6b78ea" stroke-width="6" stroke-linecap="round"/><rect x="36" y="102" width="148" height="11" rx="5.5" fill="#2436b4"/></g></svg>';
-function waitpage(){return (S.view==='student'?head('Dapur Siswa Madani, Kolej 14',''):head('Dapur Siswa Madani staff dashboard','dash1'))+'<section class="panel first">'+(S.error?'<h2>The calendar didn’t load</h2><p>'+esc(S.error)+'</p><button class="btn" data-act="retry">Try again</button>':COOK+'<p role="status"><b>The kitchen is cooking…</b><br><span class="mute">Getting the calendar ready</span></p>')+'</section>'}
+var FLAME='<path d="M0 0c-13 0-19-9-17-20 1-8 7-11 8-20 9 4 11 11 11 16 2-2 3-5 3-8 8 6 12 13 11 20C15-4 10 0 0 0z" fill="#e2332d"/><path d="M0-1c-7 0-10-5-9-11 1-5 5-6 6-12 7 5 12 10 11 15C8-4 5-1 0-1z" fill="#ff8a2b"/>';
+var COOK='<svg class="cook" viewBox="0 0 280 210" aria-hidden="true">'+
+  '<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path class="s1" d="M72 78c-10-11 10-19 0-31"/><path class="s2" d="M106 72c-12-13 12-22 0-36"/><path class="s3" d="M140 78c-10-11 10-19 0-31"/></g>'+
+  '<g transform="translate(74 196) scale(.95)"><g class="f1">'+FLAME+'</g></g><g transform="translate(106 200) scale(1.25)"><g class="f2">'+FLAME+'</g></g><g transform="translate(140 196) scale(.95)"><g class="f3">'+FLAME+'</g></g>'+
+  '<g class="pan"><path d="M182 112l78-19" stroke="#0b1650" stroke-width="13" stroke-linecap="round"/><path d="M240 98l18-4.500" stroke="#4656dd" stroke-width="4" stroke-linecap="round"/><path d="M22 100h168c0 32-20 52-50 52H72c-30 0-50-20-50-52z" fill="#14249a"/><path d="M38 114c3 13 11 21 23 25" fill="none" stroke="#6b78ea" stroke-width="6" stroke-linecap="round"/><rect x="16" y="94" width="180" height="12" rx="6" fill="#2436b4"/></g></svg>';
+function waitpage(){if(!S.error)return '<div class="cooking">'+COOK+'<p role="status">The kitchen is cooking</p></div>';
+  return (S.view==='student'?head('Dapur Siswa Madani, Kolej 14',''):head('Dapur Siswa Madani staff dashboard','dash1'))+'<section class="panel first">'+(S.error?'<h2>The calendar didn’t load</h2><p>'+esc(S.error)+'</p><button class="btn" data-act="retry">Try again</button>':'')+'</section>'}
 function loginpage(){return head('Dapur Siswa Madani staff dashboard','dash1')+'<section class="panel first"><h2>Staff sign-in</h2><p class="mute">For Kolej 14 staff only.</p><form id="lf"><label>Password<input class="field" id="pw" name="password" type="password" required autocomplete="current-password"></label><label class="tick"><input type="checkbox" id="showpw">Show password</label><p class="bad-note" id="lerr" role="alert">'+esc(S.note||'')+'</p><button class="btn">Sign in</button></form></section><p class="foot"><a href="./">Student page</a></p>'}
 function show(){var b=document.querySelector('.dayb[aria-pressed=true]');if(b)$('days').scrollLeft=b.offsetLeft-$('days').offsetLeft-90}
 function open(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();busy(false);dlg.scrollTop=0}
