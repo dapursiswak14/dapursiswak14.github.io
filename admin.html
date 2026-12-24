@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dapur Siswa admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--accent:#a8142c;--soft:#f6e5e8;--ink:#1d2927;--mute:#5b6967;--line:#dde4e2;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#eef2f1;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:32px 16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #dc9aa5;outline-offset:2px}
+main{max-width:760px;margin:auto;background:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 12px 40px rgba(29,41,39,.09)}
+h1{font-size:24px;margin:0}h2{font-size:19px;margin:28px 0 10px}h3{font-size:16px;margin:0}p{margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mute{color:var(--mute)}.err{background:#fdeeea;color:#96301a;border-radius:10px;padding:11px 14px}.ok{background:#e8f3ec;color:#1f5d38;border-radius:10px;padding:11px 14px}
+label{display:block;font-weight:600;margin-bottom:14px}label input{display:block;width:100%;margin-top:6px;min-height:46px;border:1px solid #b9c5c2;border-radius:10px;padding:10px 12px;background:#fff;font-weight:400}
+label.tick{display:flex;gap:10px;align-items:center}label.tick input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.go{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 22px;min-height:48px;font-weight:600}.go:disabled{opacity:.6}
+.link{background:none;border:0;color:var(--accent);font-weight:600;padding:10px 0;min-height:44px;white-space:nowrap}
+.day{border-top:1px solid var(--line);padding:14px 0}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:8px 0;font-variant-numeric:tabular-nums}
+.row b{overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.sure{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+form{max-width:460px}a{color:var(--accent);font-weight:600}
+@media(max-width:600px){body{padding:0;background:#fff}main{border-radius:0;box-shadow:none;padding:20px 16px}.row{grid-template-columns:minmax(0,1fr) auto}.row>span:first-child{grid-column:1/-1;color:var(--mute)}.go{width:100%}}
+</style>
+</head>
+<body>
+<main id="main"><p class="mute">Loading…</p></main>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwKe7bDdE98MS6JNOhO5U8kaDnGVlxfkHM9hjWaaq2Lz2hRe1E9kFSR4b2AcpkBo7PK/exec';
+var main=document.getElementById('main'),token='',TZ='Asia/Kuala_Lumpur';
+try{token=sessionStorage.getItem('dsadmin')||''}catch(e){}
+function keep(t){token=t;try{t?sessionStorage.setItem('dsadmin',t):sessionStorage.removeItem('dsadmin')}catch(e){}}
+function put(n){for(var i=1;i<arguments.length;i++){var c=arguments[i];if(c!=null&&c!=='')n.appendChild(typeof c==='object'?c:document.createTextNode(String(c)))}return n}
+function el(tag,props,kids){var n=document.createElement(tag);Object.keys(props||{}).forEach(function(k){k in n?n[k]=props[k]:n.setAttribute(k,props[k])});[].concat(kids||[]).forEach(function(c){put(n,c)});return n}
+function show(){main.textContent='';put.apply(null,[main].concat([].slice.call(arguments)))}
+function call(fn,arg){
+  return fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({fn:fn,arg:arg})}).then(function(r){return r.json()}).catch(function(){throw new Error('The connection dropped. Refresh the list before trying again.')})
+  .then(function(r){if(!r.ok)throw new Error(r.error);return r.data});
+}
+function admin(fn,arg){return call(fn,Object.assign({token:token},arg)).catch(function(e){if(/sign in again/.test(e.message)){keep('');login(e.message)}throw e})}
+function fmt(ms,o){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:TZ},o)).format(ms)}
+function time(ms){return fmt(ms,{hour:'numeric',minute:'2-digit',hour12:true})}
+function date(ms){return fmt(ms,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function iso(ms){return new Date(ms+8*3600000).toISOString().slice(0,10)}
+function msg(){return el('p',{className:'err',hidden:true,role:'alert'})}
+function say(n,t){n.textContent=t;n.hidden=false}
+
+function login(note){
+  var err=msg(),pw=el('input',{type:'password',name:'password',required:true,autocomplete:'current-password',autocapitalize:'none',spellcheck:false}),btn=el('button',{className:'go'},'Sign in'),see=el('input',{type:'checkbox',onchange:function(){pw.type=see.checked?'text':'password'}});
+  if(note)say(err,note);
+  show(el('h1',{},'Dapur Siswa admin'),el('p',{className:'mute'},'For Kolej 14 staff only.'),err,
+    el('form',{onsubmit:function(e){e.preventDefault();see.checked=false;pw.type='password';btn.disabled=true;btn.textContent='Signing in…';err.hidden=true;
+      call('adminLogin',pw.value).then(function(r){keep(r.token);load()}).catch(function(x){say(err,x.message);btn.disabled=false;btn.textContent='Sign in';pw.focus()})}},
+      [el('input',{type:'text',name:'username',value:'dapursiswa-admin',autocomplete:'username',hidden:true}),el('label',{},['Password',pw]),el('label',{className:'tick'},[see,'Show password']),btn]));
+}
+function load(note){
+  show(el('p',{className:'mute'},'Loading bookings…'));
+  admin('adminList').then(function(list){home(list,note)}).catch(function(e){if(token)show(el('p',{className:'err'},e.message),el('button',{type:'button',className:'go',onclick:function(){load()}},'Try again'))});
+}
+function home(list,note){
+  var days={},n=list.filter(function(x){return x.booking}).length;
+  list.forEach(function(x){var k=date(Math.max(x.start,Date.parse(iso(Date.now())+'T00:00:00+08:00')));(days[k]=days[k]||[]).push(x)});
+  show.apply(null,[el('div',{className:'top'},[el('h1',{},'Dapur Siswa admin'),el('button',{type:'button',className:'link',onclick:function(){var t=token;keep('');call('adminLogout',{token:t}).catch(function(){});login()}},'Sign out')]),
+    note?el('p',{className:'ok',role:'status'},note):'',
+    el('div',{className:'top'},[el('h2',{},n+(n===1?' upcoming booking':' upcoming bookings')),el('button',{type:'button',className:'link',onclick:function(){load()}},'Refresh')])]
+    .concat(list.length?Object.keys(days).map(function(k){return el('section',{className:'day'},[el('h3',{},k)].concat(days[k].map(row)))}):el('p',{className:'mute'},'Nothing booked yet.'),[el('h2',{},'Close the kitchen'),closeForm()]));
+}
+function row(x){
+  var when=x.allDay?(x.end-x.start>86400000?'Until '+fmt(x.end-1,{day:'numeric',month:'short'}):'All day'):time(x.start)+' to '+time(x.end);
+  var line=el('div',{className:'row'}),btn=el('button',{type:'button',className:'link',onclick:ask},x.booking?'Cancel':'Remove');
+  function ask(){
+    btn.hidden=true;var err=msg(),why=el('input',{maxLength:300,placeholder:'For example, kitchen maintenance'}),yes=el('button',{type:'button',className:'link',onclick:function(){yes.disabled=true;yes.textContent='Working…';
+      admin('adminCancel',{id:x.id,reason:why.value}).then(function(r){load(!x.booking?'Removed. That time is open again.':r.emailed?'Booking cancelled. '+x.title+' has been emailed.':'Booking cancelled, but the email could not be sent. Please contact '+x.title+(x.phone?' on '+x.phone:'')+'.')}).catch(function(e){say(err,e.message);yes.disabled=false;yes.textContent='Try again'})}},x.booking?'Cancel booking and email student':'Yes, remove it');
+    var box=el('div',{className:'sure'},[x.booking?el('label',{style:'width:100%;margin:0 0 4px'},['Reason to include in the email (optional)',why]):'Remove this and reopen the time?',yes,el('button',{type:'button',className:'link',onclick:function(){line.removeChild(box);btn.hidden=false;btn.focus()}},'Keep it'),err]);
+    put(line,box);yes.focus();
+  }
+  return put(line,el('span',{},when),el('span',{},[el('b',{},x.title),x.matric?el('small',{},'Matric '+x.matric+(x.room?', room '+x.room:'')):'',x.phone?el('small',{},el('a',{href:'tel:'+x.phone.replace(/[^+\d]/g,'')},x.phone)):'',x.email?el('small',{},x.email):'']),btn);
+}
+function closeForm(){
+  var today=iso(Date.now()),err=msg(),btn=el('button',{className:'go'},'Close the kitchen');
+  var d1=el('input',{type:'date',required:true,min:today,value:today}),d2=el('input',{type:'date',min:today,value:today});
+  var t1=el('input',{type:'time',value:'18:00'}),t2=el('input',{type:'time',value:'22:00'}),why=el('input',{maxLength:100,placeholder:'For example, cleaning'});
+  var hours=el('input',{type:'checkbox',onchange:flip}),last=el('label',{},['Last day',d2]),first=el('label',{},['First day',d1]),times=el('div',{className:'two',hidden:true},[el('label',{},['From',t1]),el('label',{},['Until',t2])]);
+  d1.onchange=function(){d2.min=d1.value;if(d2.value<d1.value)d2.value=d1.value};
+  function flip(){times.hidden=!hours.checked;last.hidden=hours.checked;first.firstChild.nodeValue=hours.checked?'Date':'First day'}
+  return el('form',{onsubmit:function(e){e.preventDefault();btn.disabled=true;err.hidden=true;
+    admin('adminBlock',{date:d1.value,dateTo:hours.checked?d1.value:d2.value,from:hours.checked?t1.value:'',to:hours.checked?t2.value:'',reason:why.value})
+    .then(function(){load('The kitchen is closed for that time.')}).catch(function(x){say(err,x.message);btn.disabled=false})}},
+    [el('label',{className:'tick'},[hours,'Only certain hours on one day']),el('div',{className:'two'},[first,last]),times,el('label',{},['Reason (only staff see this)',why]),err,btn]);
+}
+if(window.top!==window.self)show(el('p',{className:'err'},'Open this page directly.'));
+else token?load():login();
+})();
+</script>
+</body>
+</html>
