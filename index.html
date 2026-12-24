@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dapur Siswa @K14</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--accent:#a8142c;--soft:color-mix(in srgb,var(--accent) 11%,#fff);--ink:#1d2927;--mute:#5b6967;--line:#dde4e2;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#eef2f1;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:48px 16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,#fff);outline-offset:2px}
+h1,h2,p{margin:0}
+.card{max-width:980px;margin:auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(29,41,39,.09);display:grid;grid-template-columns:290px minmax(0,1fr);min-height:540px;overflow:hidden}
+.host{padding:32px 28px;border-right:1px solid var(--line)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:16px}
+.logo{display:block;width:auto;height:auto;max-width:180px;max-height:150px;margin-bottom:16px}
+.host .who{color:var(--mute);font-weight:500}
+.host h1{font-size:25px;line-height:1.2;margin:2px 0 12px;text-wrap:balance}
+.host .intro{color:var(--mute)}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-weight:500}
+.facts svg{width:20px;height:20px;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{padding:32px;min-width:0}
+.main h2{font-size:20px;margin-bottom:18px}
+.back{background:none;border:0;color:var(--accent);font-weight:600;padding:6px 0;margin:-6px 0 10px}
+.svc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s,background .15s}
+.svc:hover{border-color:var(--accent);background:var(--soft)}
+.svc .top{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:17px}
+.svc .top span:last-child{color:var(--accent);white-space:nowrap}
+.svc p{color:var(--mute)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:28px}
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:600}
+.month button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:20px;line-height:1}
+.month button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.grid .dow{font-size:13px;color:var(--mute);font-weight:500;padding:4px 0}
+.day{aspect-ratio:1;max-height:52px;width:100%;border:0;border-radius:12px;background:none;color:#74817f;padding:0;font-variant-numeric:tabular-nums}
+.day:disabled{cursor:default}
+.day.open{background:var(--soft);color:var(--accent);font-weight:700}
+.day.open:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.day.on{background:var(--accent);color:#fff}
+.tz{margin-top:18px;font-size:14px;color:var(--mute)}
+.times h3{font-size:16px;margin:8px 0 14px}
+.list{display:grid;gap:8px;max-height:390px;overflow:auto;padding:3px}
+.time{border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:10px;padding:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.time:hover{background:var(--accent);color:#fff}
+label{display:block;font-weight:600;margin-bottom:16px}
+input,textarea,select{border:1px solid #b9c5c2;border-radius:10px;padding:11px 12px;background:#fff;font-weight:400}
+label input,label textarea{display:block;width:100%;margin-top:6px}
+textarea{min-height:110px;resize:vertical}
+form{max-width:460px}
+.go{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 24px;font-weight:600}
+.go:hover{filter:brightness(.92)}
+.go:disabled{opacity:.6;cursor:wait}
+.err{background:#fdeeea;color:#96301a;border-radius:10px;padding:11px 14px;margin-bottom:16px}
+.msg{color:var(--mute)}
+.hp{position:absolute;left:-9999px}
+.done p{margin-bottom:14px;max-width:46ch}
+.done .slot{background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 18px;font-weight:600;max-width:460px}
+a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.foot{max-width:980px;margin:8px auto 0;text-align:right;font-size:14px}.foot a{display:inline-block;padding:12px 16px}
+.demo{max-width:980px;margin:0 auto 14px;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:820px){
+ body{padding:0;background:#fff}.card{grid-template-columns:1fr;border-radius:0;box-shadow:none}
+ .host{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}.main{padding:24px 20px}
+ .avatar{width:44px;height:44px;font-size:16px;margin-bottom:10px}.demo{padding:10px 16px 0;margin:0 auto}
+}
+@media(max-width:600px){
+ .card{min-height:0}.host{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px}
+ .avatar,.logo{grid-row:1/3;margin:0}.logo{max-width:96px;max-height:76px}.host h1{font-size:20px;margin:0}.host .intro{display:none}
+ .facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px}.facts:empty{display:none}.facts li{grid-template-columns:16px auto;gap:6px}.facts svg{width:16px;height:16px}
+ .main{padding:16px}.main h2{margin-bottom:10px}.month{margin-bottom:4px}.month button{width:44px;height:44px}
+ .grid{gap:3px}.day{aspect-ratio:auto;height:44px}.tz{margin-top:8px}
+ .pick{grid-template-columns:1fr;gap:10px}.list{grid-template-columns:repeat(2,1fr);max-height:none}.time{min-height:48px}
+ .go{width:100%;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="demo" id="demo" hidden>Preview with sample times. Nothing is booked from here.</p>
+<div class="card">
+  <aside class="host">
+    <div class="avatar" id="avatar" aria-hidden="true" hidden></div><img class="logo" id="logo" alt="Logo Kolej 14, Universiti Putra Malaysia" width="156" height="220" src="data:image/webp;base64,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">
+    <p class="who" id="who"></p>
+    <h1 id="headline"></h1>
+    <p class="intro" id="intro"></p>
+    <ul class="facts" id="facts"></ul>
+  </aside>
+  <main class="main" id="main" aria-live="polite"><p class="msg">Loading…</p></main>
+</div>
+<p class="foot"><a href="admin.html">Admin login</a></p>
+
+<script>
+(function(){
+// The booking script that owns the calendar. Opened as a plain file, the page shows sample times instead.
+var API = 'https://script.google.com/macros/s/AKfycbwKe7bDdE98MS6JNOhO5U8kaDnGVlxfkHM9hjWaaq2Lz2hRe1E9kFSR4b2AcpkBo7PK/exec';
+var live = location.protocol !== 'file:';
+var S = {setup:null, svc:null, slots:[], tz:Intl.DateTimeFormat().resolvedOptions().timeZone, month:null, day:null, start:null, form:{}};
+var $ = function(id){return document.getElementById(id)}, main = $('main');
+
+/* ---------- server calls, with sample data when opened as a plain file ---------- */
+function call(fn, arg){
+  if(!live) return new Promise(function(ok){setTimeout(function(){ok(sample[fn](arg))},200)});
+  if(early[fn]&&early[fn].arg===arg){var p=early[fn].p;delete early[fn];return p}
+  return send(fn,arg,fn==='book'||fn==='cancelBooking'?0:2);
+}
+// Look-ups give up after 12 seconds and try again. Booking and cancelling are sent once only, so nothing happens twice.
+function send(fn,arg,retries){
+  var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},retries||fn.indexOf('get')===0?12000:60000);
+  // credentials:'omit' keeps visitors' Google sign-ins out of the request.
+  return fetch(API,{method:'POST',credentials:'omit',signal:ctl.signal,body:JSON.stringify({fn:fn,arg:arg})}).then(function(r){return r.json()}).then(function(r){clearTimeout(timer);return r},function(){
+    clearTimeout(timer);
+    if(retries)return send(fn,arg,retries-1).then(function(d){return {ok:true,data:d}});
+    throw new Error(fn==='book'?'The connection dropped. Check your email for a confirmation before trying again.':fn==='cancelBooking'?'The connection dropped. Reload this page to see whether the booking was cancelled.':'Could not reach the booking system. Check your connection and try again.');
+  }).then(function(r){if(!r.ok)throw new Error(r.error);return r.data});
+}
+// Ask for two things at once so the page opens sooner.
+var early={};
+function ahead(fn,arg){if(!live)return;var p=send(fn,arg,2);p.catch(function(){});early[fn]={arg:arg,p:p}}
+var sample = {
+  getSetup:function(){return {name:'Kolej 14, UPM',badge:'K14',headline:'Dapur Siswa @K14',intro:'',accent:'#a8142c',logo:'',timezone:'Asia/Kuala_Lumpur',services:[
+    {id:'dapursiswa',name:'Dapur Siswa @K14',minutes:60,place:'Dapur Siswa, Kolej 14, UPM',about:'Pick a date and a one-hour slot. The booking confirmation will arrive by email.'}]}},
+  getSlots:function(){var out=[],n=new Date();for(var i=1;i<45;i++){var d=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+i),w=new Date(d).getUTCDay();if(w===0||w===6)continue;
+    for(var h=18;h<22;h++)if((h+i)%5)out.push(d+(h-8)*3600000)}return out},
+  book:function(r){return {start:r.start,end:r.start+S.svc.minutes*60000,email:r.email,meet:'',cancelUrl:''}}
+};
+
+/* ---------- helpers ---------- */
+function el(tag, props, kids){
+  var n=document.createElement(tag);
+  Object.keys(props||{}).forEach(function(k){k in n && k!=='list' ? n[k]=props[k] : n.setAttribute(k,props[k])});
+  [].concat(kids||[]).forEach(function(c){put(n,c)});
+  return n;
+}
+// Plain, old-style page building: some Safari extensions break the newer shortcuts.
+function put(n){for(var i=1;i<arguments.length;i++){var c=arguments[i];if(c!=null&&c!=='')n.appendChild(typeof c==='object'?c:document.createTextNode(String(c)))}return n}
+function show(){var m=$('main');m.textContent='';put.apply(null,[m].concat([].slice.call(arguments)))}
+function fail(e){
+  var t=String(e&&e.message||e||'Unknown problem');
+  try{show(el('p',{className:'err'},t),el('button',{type:'button',className:'go',onclick:function(){location.reload()}},'Try again'))}
+  catch(x){$('main').textContent='This page could not finish loading. Try a Private tab. (v3: '+t+' / '+x.message+')'}
+}
+function fmt(ms,o){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:S.tz},o)).format(ms)}
+function key(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:S.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms)}
+function time(ms){return fmt(ms,{hour:'numeric',minute:'2-digit',hour12:true})}
+function longDay(ms){return fmt(ms,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function back(text,fn){return el('button',{type:'button',className:'back',onclick:fn},'← '+text)}
+function focusHead(){var h=main.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
+var icons={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'};
+function fact(icon,text){var li=el('li');li.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg>';put(li,el('span',{},text));return li}
+function side(){
+  var f=$('facts'),v=S.svc;f.textContent='';
+  $('headline').textContent=v?v.name:S.setup.headline;
+  $('intro').textContent=v?v.about:S.setup.intro;
+  if(!v)return;
+  put(f,fact('clock',v.minutes+' minutes'),fact('pin',v.place));
+  if(S.start)put(f,fact('cal',longDay(S.start)+', '+time(S.start)+' to '+time(S.start+v.minutes*60000)));
+}
+
+function home(){S.setup.services.length>1?services():choose(S.setup.services[0])}
+
+/* ---------- step 1: what ---------- */
+function services(){
+  S.svc=S.start=S.day=null;side();
+  show.apply(null,[el('h2',{},'What would you like to book?')].concat(S.setup.services.map(function(v){
+    return el('button',{type:'button',className:'svc',onclick:function(){choose(v)}},[
+      el('span',{className:'top'},[el('span',{},v.name),el('span',{},v.minutes+' min')]),el('p',{},v.about)]);
+  })));
+}
+function choose(v,note){
+  S.svc=v;S.start=null;S.day=null;side();
+  show(el('p',{className:'msg'},'Checking the calendar…'));
+  call('getSlots',v.id).then(function(s){
+    if(S.svc!==v)return;
+    S.slots=s;S.day=s.length?key(s[0]):null;S.month=s.length?key(s[0]).slice(0,7):key(Date.now()).slice(0,7);
+    calendar(note);focusHead();
+  }).catch(function(e){show(el('p',{className:'err'},e.message),el('button',{type:'button',className:'go',onclick:function(){choose(v)}},'Try again'))});
+}
+
+/* ---------- step 2: when ---------- */
+function calendar(note){
+  S.start=null;side();
+  var by={};S.slots.forEach(function(t){(by[key(t)]=by[key(t)]||[]).push(t)});
+  var days=Object.keys(by).sort(),first=(days[0]||S.month).slice(0,7),last=(days[days.length-1]||S.month).slice(0,7);
+  var y=+S.month.slice(0,4),m=+S.month.slice(5,7)-1;
+  function go(n){S.month=new Date(Date.UTC(y,m+n,1)).toISOString().slice(0,7);S.day=null;calendar();
+    var b=main.querySelector(n<0?'.prev':'.next');if(b.disabled)b=main.querySelector(n<0?'.next':'.prev');b.focus()}
+  var grid=el('div',{className:'grid'});
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d){put(grid,el('div',{className:'dow'},d))});
+  for(var i=new Date(Date.UTC(y,m,1)).getUTCDay();i>0;i--)put(grid,el('span'));
+  for(var d=1,n=new Date(Date.UTC(y,m+1,0)).getUTCDate();d<=n;d++)(function(d){
+    var k=S.month+'-'+String(d).padStart(2,'0'),open=!!by[k];
+    var b=el('button',{type:'button',className:'day'+(open?' open':'')+(k===S.day?' on':''),disabled:!open,
+      onclick:function(){S.day=k;calendar();var h=main.querySelector('.times h3');h.scrollIntoView({block:'nearest'});h.focus({preventScroll:true})}},String(d));
+    b.setAttribute('aria-label',new Date(k+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'})+(open?', '+by[k].length+' times':', not available'));
+    if(k===S.day)b.setAttribute('aria-pressed','true');
+    put(grid,b);
+  })(d);
+  var left=el('div',{},[
+    el('div',{className:'month'},[
+      el('button',{type:'button',className:'prev','aria-label':'Previous month',disabled:S.month<=first,onclick:function(){go(-1)}},'‹'),
+      el('span',{},new Date(Date.UTC(y,m,1)).toLocaleDateString('en-GB',{timeZone:'UTC',month:'long',year:'numeric'})),
+      el('button',{type:'button',className:'next','aria-label':'Next month',disabled:S.month>=last,onclick:function(){go(1)}},'›')]),
+    grid, el('p',{className:'tz'},'Times are in Malaysia time.')]);
+  var right=el('div',{className:'times'});
+  if(S.day&&by[S.day]){
+    put(right,el('h3',{tabIndex:-1},fmt(by[S.day][0],{weekday:'long',day:'numeric',month:'short'})),
+      el('div',{className:'list'},by[S.day].map(function(t){return el('button',{type:'button',className:'time',onclick:function(){S.start=t;details()}},time(t))})));
+  }else put(right,el('p',{className:'msg'},S.slots.length?'Pick a highlighted day to see its open times.':'No open times right now. Please check back soon.'));
+  show(S.setup.services.length>1?back('All booking types',services):'',el('h2',{},'Pick a day and time'),note?el('p',{className:'err'},note):'',el('div',{className:'pick'},[left,right]));
+}
+
+/* ---------- step 3: who ---------- */
+function details(){
+  side();
+  var err=el('p',{className:'err',hidden:true,role:'alert'});
+  var name=el('input',{name:'name',required:true,maxLength:80,autocomplete:'name',value:S.form.name||''});
+  var email=el('input',{name:'email',type:'email',required:true,maxLength:120,autocomplete:'email',value:S.form.email||''});
+  var matric=el('input',{name:'matric',maxLength:20,required:true,autocomplete:'off',value:S.form.matric||''});
+  var room=el('input',{name:'room',maxLength:20,required:true,autocomplete:'off',value:S.form.room||''});
+  var phone=el('input',{name:'phone',type:'tel',maxLength:20,required:true,autocomplete:'tel',placeholder:'For example, 012-345 6789',value:S.form.phone||''});
+  var trap=el('input',{name:'website',tabIndex:-1,autocomplete:'off'});
+  var btn=el('button',{className:'go'},'Confirm booking');
+  function keep(){S.form={name:name.value,email:email.value,matric:matric.value,room:room.value,phone:phone.value}}
+  var form=el('form',{onsubmit:function(e){
+    e.preventDefault();keep();err.hidden=true;btn.disabled=true;btn.textContent='Booking…';
+    call('book',{service:S.svc.id,start:S.start,name:name.value,email:email.value,matric:matric.value,room:room.value,phone:phone.value,website:trap.value}).then(done).catch(function(x){
+      if(/just taken/.test(x.message))return choose(S.svc,x.message);
+      err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent='Confirm booking';
+    });
+  }},[err,el('label',{},['Your name',name]),el('label',{},['Email for the confirmation',email]),el('label',{},['No Matric',matric]),el('label',{},['Room number',room]),el('label',{},['Contact no.',phone]),
+    el('p',{className:'msg',style:'font-size:14px;margin-bottom:16px'},'All details are required. Only Kolej 14 staff can see them.'),
+    el('div',{className:'hp','aria-hidden':'true'},trap),btn]);
+  show(back('Change time',function(){keep();calendar()}),el('h2',{},'Your details'),form);focusHead();
+}
+
+/* ---------- step 4: done ---------- */
+function done(r){
+  var box=el('div',{className:'done'},[el('h2',{},'Dapur Siswa is booked for you'),
+    el('p',{className:'slot'},longDay(r.start)+', '+time(r.start)+' to '+time(r.end)),
+    el('p',{},'A calendar invitation is on its way to '+r.email+'. It has everything you need, including a link to cancel.')]);
+  if(r.meet)put(box,el('p',{},['Join here: ',el('a',{href:r.meet,target:'_blank',rel:'noopener'},r.meet)]));
+  put(box,el('button',{type:'button',className:'back',onclick:home},'Book another time'));
+  show(box);focusHead();
+}
+
+/* ---------- cancel link ---------- */
+function cancelPage(token){
+  show(el('p',{className:'msg'},'Finding your booking…'));
+  call('getBooking',token).then(function(b){
+    var err=el('p',{className:'err',hidden:true,role:'alert'});
+    var btn=el('button',{type:'button',className:'go',onclick:function(){
+      btn.disabled=true;btn.textContent='Cancelling…';
+      call('cancelBooking',token).then(function(){show(el('h2',{},'Booking cancelled'),el('p',{className:'msg'},'The time has been released.'),el('button',{type:'button',className:'back',onclick:home},'Book a new time'))})
+      .catch(function(e){err.textContent=e.message;err.hidden=false;btn.disabled=false;btn.textContent='Cancel this booking'});
+    }},'Cancel this booking');
+    show(el('div',{className:'done'},[el('h2',{},'Cancel your booking?'),el('p',{className:'slot'},b.service+', '+longDay(b.start)+', '+time(b.start)+' to '+time(b.end)),err,btn]));
+  }).catch(function(e){show(el('p',{className:'err'},e.message),el('button',{type:'button',className:'back',onclick:home},'Book a time'))});
+}
+
+/* ---------- start ---------- */
+function start(params){
+  if(params.cancel)ahead('getBooking',params.cancel);else ahead('getSlots',params.service||'dapursiswa');
+  call('getSetup').then(function(s){
+    S.setup=s;S.tz=s.timezone;if(s.logo){$('logo').src=s.logo;$('logo').hidden=false;$('avatar').hidden=true}document.documentElement.style.setProperty('--accent',s.accent);
+    $('who').textContent=s.name;$('avatar').textContent=s.badge;
+    side();
+    var want=s.services.filter(function(v){return v.id===params.service})[0];
+    if(params.cancel)cancelPage(params.cancel);
+    else if(want||s.services.length===1)choose(want||s.services[0]);
+    else services();
+  }).catch(fail);
+}
+window.addEventListener('error',function(e){if(/^Loading/.test($('main').textContent))fail(e.error||e.message)});
+$('demo').hidden=!!live;
+start(Object.fromEntries(new URLSearchParams(location.search)));
+})();
+</script>
+</body>
+</html>
