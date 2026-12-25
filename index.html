@@ -249,7 +249,7 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:
 .bad-note{color:#a31712;font-weight:600;margin:12px 0 0}.bad-note:empty{display:none}.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .busy,.busy button{cursor:progress!important}.isbusy{opacity:.75}
 .cooking{position:fixed;inset:0;z-index:20;background:#ffc60b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
-.cooking p{font-size:22px;font-weight:700;color:#14249a;margin:0}.cook{display:block;width:250px;max-width:70vw;overflow:visible}
+.cooking p{font-size:22px;font-weight:700;color:#14249a;margin:0}.cook{display:block;width:286px;max-width:84vw;overflow:visible}
 @media(prefers-reduced-motion:no-preference){
 .cook g,.cook path{transform-box:fill-box}
 .pan{animation:sway 2s ease-in-out infinite}
@@ -388,9 +388,9 @@ function render(how){
     if($('days'))$('days').scrollLeft=sc;if($('rows'))rows();
 }
 var FLAME='<path d="M0 0c-13 0-19-9-17-20 1-8 7-11 8-20 9 4 11 11 11 16 2-2 3-5 3-8 8 6 12 13 11 20C15-4 10 0 0 0z" fill="#e2332d"/><path d="M0-1c-7 0-10-5-9-11 1-5 5-6 6-12 7 5 12 10 11 15C8-4 5-1 0-1z" fill="#ff8a2b"/>';
-var COOK='<svg class="cook" viewBox="0 0 280 210" aria-hidden="true">'+
+var COOK='<svg class="cook" viewBox="-54 0 320 210" aria-hidden="true">'+
   '<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path class="s1" d="M72 78c-10-11 10-19 0-31"/><path class="s2" d="M106 72c-12-13 12-22 0-36"/><path class="s3" d="M140 78c-10-11 10-19 0-31"/></g>'+
-  '<g transform="translate(74 196) scale(.95)"><g class="f1">'+FLAME+'</g></g><g transform="translate(106 200) scale(1.25)"><g class="f2">'+FLAME+'</g></g><g transform="translate(140 196) scale(.95)"><g class="f3">'+FLAME+'</g></g>'+
+  '<g transform="translate(72 196) scale(.95)"><g class="f1">'+FLAME+'</g></g><g transform="translate(106 200) scale(1.25)"><g class="f2">'+FLAME+'</g></g><g transform="translate(140 196) scale(.95)"><g class="f3">'+FLAME+'</g></g>'+
   '<g class="pan"><path d="M182 112l78-19" stroke="#0b1650" stroke-width="13" stroke-linecap="round"/><path d="M240 98l18-4.500" stroke="#4656dd" stroke-width="4" stroke-linecap="round"/><path d="M22 100h168c0 32-20 52-50 52H72c-30 0-50-20-50-52z" fill="#14249a"/><path d="M38 114c3 13 11 21 23 25" fill="none" stroke="#6b78ea" stroke-width="6" stroke-linecap="round"/><rect x="16" y="94" width="180" height="12" rx="6" fill="#2436b4"/></g></svg>';
 function waitpage(){if(!S.error)return '<div class="cooking">'+COOK+'<p role="status">The kitchen is cooking</p></div>';
   return (S.view==='student'?head('Dapur Siswa Madani, Kolej 14',''):head('Dapur Siswa Madani staff dashboard','dash1'))+'<section class="panel first">'+(S.error?'<h2>The calendar didn’t load</h2><p>'+esc(S.error)+'</p><button class="btn" data-act="retry">Try again</button>':'')+'</section>'}
